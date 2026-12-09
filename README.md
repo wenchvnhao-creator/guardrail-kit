@@ -4,6 +4,8 @@
 
 不是又一个"安全提示词"，而是把红线做成机制：**agent 走到那一步时，不是被劝"别做"，而是做不到。**
 
+> English: declarative guardrails for agent tool calls — deny/ask rules, dry-run first, fail-closed on rule errors, audit with masking. Zero dependencies, Node built-ins only. `node bin/guardrail.mjs eval` gives 21 labeled cases.
+
 ## 60 秒看效果（不需要 DSH）
 
 ```bash
@@ -105,6 +107,12 @@ node bin/guardrail.mjs eval
 - `receipt` 管**执行侧**：危险命令跑之前要预检/备份，跑完要回读，产出回执与台账；
 - `guardrail-kit` 管**agent 侧**：agent 想动工具时先过门禁，命中就拒绝或询问。
 - 两者共享同一套证据语汇（规则编号、拒绝理由、审计/回执），可以拼成"agent 被拦 → 人用 receipt 执行 → 回执入账"。
+
+## 变更记录
+
+- **v0.1.2**：`--version`；README 英文摘要；包版本与 `KIT_VERSION` 同步。
+- **v0.1.1**：自带评测（21 条判定语料）+ CI。
+- **v0.1.0**：从一套跑过真实运维的门禁实现提炼；8 条规则 + PII-in-path + 审计 + CLI。
 
 ## 自测
 

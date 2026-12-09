@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-import { RULES, RULES_VERSION, evaluate, reasonFor } from '../src/rules.mjs'
+import { KIT_VERSION, RULES, RULES_VERSION, evaluate, reasonFor } from '../src/rules.mjs'
 import { kitRoot, loadState } from '../src/state.mjs'
 import { findPiiInPath } from '../src/pii-path.mjs'
 
@@ -176,6 +176,10 @@ function cmdFixtures(args) {
 }
 
 const args = parseArgs(process.argv.slice(2))
+if (args.version || args.v) {
+  console.log(`guardrail-kit ${KIT_VERSION}（规则 ${RULES_VERSION}）`)
+  process.exit(0)
+}
 const command = args._[0]
 switch (command) {
   case 'rules':

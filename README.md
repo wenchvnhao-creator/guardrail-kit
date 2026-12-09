@@ -112,6 +112,7 @@ node bin/guardrail.mjs eval
 
 ## 变更记录
 
+- **v0.1.5**：首屏写明适用范围（DSH 插件形态；其他 agent 不内置 MCP 适配）；版本 0.1.5。
 - **v0.1.2**：`--version`；README 英文摘要；包版本与 `KIT_VERSION` 同步。
 - **v0.1.1**：自带评测（21 条判定语料）+ CI。
 - **v0.1.0**：从一套跑过真实运维的门禁实现提炼；8 条规则 + PII-in-path + 审计 + CLI。

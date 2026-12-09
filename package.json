@@ -1,6 +1,6 @@
 {
   "name": "guardrail-kit",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Declarative guardrails for agent tool calls: deny/ask rules, dry-run first, audit with masking. DSH plugin + zero-dependency CLI.",
   "type": "module",
   "license": "Apache-2.0",

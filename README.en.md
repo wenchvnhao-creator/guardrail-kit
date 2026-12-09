@@ -128,6 +128,7 @@ node bin/guardrail.mjs fixtures # 7 path-PII cases
 
 ## Changelog
 
+- **v0.1.5**: scope stated up front (DSH plugin form; no MCP adapter for other agents); version 0.1.5.
 - **v0.1.2**: `--version`; English summary; version sync.
 - **v0.1.1**: built-in benchmark (21 labelled cases) + CI.
 - **v0.1.0**: distilled from a guardrail implementation that ran in production; 8 rules + PII-in-path + audit + CLI.

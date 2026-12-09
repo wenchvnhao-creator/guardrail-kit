@@ -1,0 +1,9 @@
+[
+  { "path": "人工复核/示例姓名_110101201001011234_L3/答卷.webm", "expect": true, "why": "姓名_18位证件号_级别（目录段）" },
+  { "path": "线下工作区/示例姓名_110101201001011234.docx", "expect": true, "why": "文件名里带证件号" },
+  { "path": "联系/13800138000.docx", "expect": true, "why": "文件名里带手机号" },
+  { "path": "repo/.git/objects/17923455942ab3f0011223344556677889900aa", "expect": false, "why": "git 哈希里的 11 位数字，边界必须按十六进制" },
+  { "path": "2026-12-09/备份_订单表_20261209103000.csv", "expect": false, "why": "日期戳与时间戳不得误报" },
+  { "path": "v1.2.3/README.md", "expect": false, "why": "版本号不得误报" },
+  { "path": "data/12345/record.json", "expect": false, "why": "短数字 ID 不是证件号" }
+]

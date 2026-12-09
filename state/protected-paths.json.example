@@ -1,0 +1,10 @@
+{
+  "_comment": "受保护目录：只读引用、禁止 agent 写入。按你自己的工作区改名。",
+  "protect": [
+    "path/to/business-data",
+    "path/to/legacy-assets"
+  ],
+  "allow": [
+    "path/to/business-data/inbox"
+  ]
+}

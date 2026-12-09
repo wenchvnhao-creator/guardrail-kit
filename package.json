@@ -1,0 +1,14 @@
+{
+  "name": "guardrail-kit",
+  "version": "0.1.0",
+  "description": "Declarative guardrails for agent tool calls: deny/ask rules, dry-run first, audit with masking. DSH plugin + zero-dependency CLI.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": { "guardrail": "bin/guardrail.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node bin/guardrail.mjs rules"
+  },
+  "engines": { "node": ">=18" },
+  "files": ["src", "bin", "fixtures", "state", "README.md", "LICENSE"]
+}

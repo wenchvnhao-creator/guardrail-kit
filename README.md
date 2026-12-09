@@ -1,10 +1,10 @@
 # guardrail-kit
 
+[English](README.en.md) | **中文**
+
 > 给 agent 的工具调用装一道**可审计的门禁**：声明式规则、dry-run 先行、拒绝理由可行动、规则自己出错也按拒绝处理。
 
 不是又一个"安全提示词"，而是把红线做成机制：**agent 走到那一步时，不是被劝"别做"，而是做不到。**
-
-> English: declarative guardrails for agent tool calls — deny/ask rules, dry-run first, fail-closed on rule errors, audit with masking. Zero dependencies, Node built-ins only. `node bin/guardrail.mjs eval` gives 21 labeled cases.
 
 ## 60 秒看效果（不需要 DSH）
 

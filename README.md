@@ -76,6 +76,25 @@ export function apply(ctx) {
   "why": "git 哈希里的 11 位数字，边界必须按十六进制而不是数字" }
 ```
 
+## MCP（可选）
+
+`bin/mcp-guardrail.mjs` 是 MCP stdio 服务器，把一个工具 `guardrail_check` 暴露给任意 MCP 客户端：
+
+```json
+{ "mcpServers": { "guardrail": { "command": "node",
+    "args": ["/绝对路径/guardrail-kit/bin/mcp-guardrail.mjs"] } } }
+```
+
+agent 在真正调用危险工具前先问一句：
+
+```json
+{ "tool": "bash", "arguments": { "command": "mysql -e 'drop table t'" } }
+→ {"action":"deny","rule":"G1","why":"生产 DDL 不可回滚…","enforced":false,"mode":"dry-run"}
+```
+
+返回 `action: allow | ask | deny` 与命中规则；`enforced` 表示当前模式是否真的会拦（默认 dry-run 只记录）。
+判定与审计走同一套规则表和 `state/`，适配层不另写规则。stdout 只输出 JSON-RPC，日志走 stderr。
+
 ## 可验证性：自带评测
 
 ```bash
@@ -112,7 +131,8 @@ node bin/guardrail.mjs eval
 
 ## 变更记录
 
-- **v0.1.5**：首屏写明适用范围（DSH 插件形态；其他 agent 不内置 MCP 适配）；版本 0.1.5。
+- **v0.1.6**：新增可选 MCP stdio 适配器（`guardrail_check`），6 条协议/判定测试；版本 0.1.6。
+- **v0.1.5**：首屏写明适用范围（DSH 插件形态）；版本 0.1.5。
 - **v0.1.2**：`--version`；README 英文摘要；包版本与 `KIT_VERSION` 同步。
 - **v0.1.1**：自带评测（21 条判定语料）+ CI。
 - **v0.1.0**：从一套跑过真实运维的门禁实现提炼；8 条规则 + PII-in-path + 审计 + CLI。

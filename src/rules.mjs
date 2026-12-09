@@ -14,7 +14,7 @@
 
 import { findPiiInPath, maskPath } from './pii-path.mjs'
 
-export const KIT_VERSION = '0.1.5'
+export const KIT_VERSION = '0.1.6'
 export const RULES_VERSION = 'k1.0.0'
 
 const BASH_TOOLS = new Set(['bash', 'pwsh', 'shell', 'run_code'])

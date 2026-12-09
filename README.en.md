@@ -84,6 +84,26 @@ with implementations in other languages (e.g. a Python scanner):
   "why": "11 consecutive digits inside a git hash; boundaries must be hex-aware, not digit-aware" }
 ```
 
+## MCP (optional)
+
+`bin/mcp-guardrail.mjs` is an MCP stdio server exposing one tool, `guardrail_check`:
+
+```json
+{ "mcpServers": { "guardrail": { "command": "node",
+    "args": ["/absolute/path/guardrail-kit/bin/mcp-guardrail.mjs"] } } }
+```
+
+The agent asks before running a dangerous tool:
+
+```json
+{ "tool": "bash", "arguments": { "command": "mysql -e 'drop table t'" } }
+→ {"action":"deny","rule":"G1","why":"production DDL cannot be rolled back…","enforced":false,"mode":"dry-run"}
+```
+
+The response carries `action: allow | ask | deny`, the matched rule and `enforced` (whether the current mode really
+blocks). Verdicts and audit use the same rule table and `state/`; the adapter adds no rules. stdout carries JSON-RPC
+only; logs go to stderr.
+
 ## Verifiable: a benchmark
 
 ```bash
@@ -121,14 +141,15 @@ diffable.
 ## Tests
 
 ```bash
-node --test test/*.test.mjs     # 30 tests: rules, path PII, CLI, fail-closed
+node --test test/*.test.mjs     # 36 tests: rules, path PII, CLI, fail-closed
 node bin/guardrail.mjs eval     # 21 labelled verdict cases
 node bin/guardrail.mjs fixtures # 7 path-PII cases
 ```
 
 ## Changelog
 
-- **v0.1.5**: scope stated up front (DSH plugin form; no MCP adapter for other agents); version 0.1.5.
+- **v0.1.6**: optional MCP stdio adapter (`guardrail_check`) with 6 protocol/verdict tests; version 0.1.6.
+- **v0.1.5**: scope stated up front (DSH plugin form); version 0.1.5.
 - **v0.1.2**: `--version`; English summary; version sync.
 - **v0.1.1**: built-in benchmark (21 labelled cases) + CI.
 - **v0.1.0**: distilled from a guardrail implementation that ran in production; 8 rules + PII-in-path + audit + CLI.

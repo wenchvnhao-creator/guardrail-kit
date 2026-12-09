@@ -7,7 +7,7 @@ impact, a minimal reproduction, and the fix window you expect.
 
 ## Scope and honest limits
 
-`guardrail-kit` intercepts **tool calls**; it is not a sandbox.
+`guardrail-kit` intercepts **tool calls** (DSH plugin or the optional MCP stdio adapter); it is not a sandbox.
 
 - It cannot see network connections: the file sandbox does not cover TCP.
 - Known bypasses: assembling DDL in a variable, base64-decoding then `sh`, reading files via `python -c`.

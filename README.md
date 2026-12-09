@@ -72,6 +72,26 @@ export function apply(ctx) {
   "why": "git 哈希里的 11 位数字，边界必须按十六进制而不是数字" }
 ```
 
+## 可验证性：自带评测
+
+```bash
+node bin/guardrail.mjs eval
+# guardrail 评测：21/21 通过｜漏拦 0｜误拦 0｜其它不符 0
+```
+
+语料在 `fixtures/rules-corpus.json`，每条声明 **期望判定**（deny / ask / allow）与原因，覆盖：
+
+- 8 条规则的正例（DDL、无 WHERE、凭据、出网、越界写、冻结期、PII 路径…）；
+- **误报反例**：`grep "delete from"`、git 哈希、日期戳、普通源码写入；
+- **通道例外**：`prepare` 工具必须放行；
+- 冻结期 / 非冻结期两种阶段。
+
+有任一「漏拦 / 误拦 / 结果不符」即退出码 1。另有一份 `node bin/guardrail.mjs fixtures` 专测路径 PII（7 条，含十六进制哈希反例），可与 Python 侧共享。
+
+## 第三方依赖
+
+运行时**零第三方依赖**（只用 `node:` 内建）；无构建步骤、可直接 diff。
+
 ## 诚实边界（别把它当沙箱）
 
 - 它拦的是**工具调用**，不是网络连接；文件沙箱看不见 TCP。
@@ -89,8 +109,9 @@ export function apply(ctx) {
 ## 自测
 
 ```bash
-node --test test/*.test.mjs     # 29 条：规则、PII 路径、CLI、fail-closed
-node bin/guardrail.mjs fixtures # 7 条路径用例（正例 + 误报反例）
+node --test test/*.test.mjs     # 30 条：规则、PII 路径、CLI、fail-closed
+node bin/guardrail.mjs eval     # 21 条规则判定语料（含误报反例）
+node bin/guardrail.mjs fixtures # 7 条路径 PII 用例
 ```
 
 ## 许可证

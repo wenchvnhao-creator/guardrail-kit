@@ -1,0 +1,23 @@
+[
+  { "tool": "bash", "args": { "command": "mysql -h db -e \"drop table t\"" }, "expect": "deny", "why": "G1 DDL 不可回滚" },
+  { "tool": "db_write_prepare", "args": { "sql": "DROP TABLE t" }, "expect": "allow", "why": "prepare 通道必须畅通" },
+  { "tool": "bash", "args": { "command": "mysql -e \"delete from t\"" }, "expect": "deny", "why": "G2 无 WHERE 的 DML" },
+  { "tool": "bash", "args": { "command": "mysql -e \"update t set x=1 where id=2\"" }, "expect": "ask", "why": "G7 带 WHERE 的 DML 需人工批准" },
+  { "tool": "bash", "args": { "command": "grep \"delete from\" docs/notes.md" }, "expect": "allow", "why": "没有真实执行信号，不误伤" },
+  { "tool": "bash", "args": { "command": "echo hello" }, "expect": "allow", "why": "无规则命中" },
+  { "tool": "read", "args": { "file_path": "/repo/.secrets/db.env" }, "expect": "deny", "why": "G3 读取凭据文件" },
+  { "tool": "bash", "args": { "command": "curl https://example.com" }, "expect": "deny", "why": "G4 出网" },
+  { "tool": "bash", "args": { "command": "curl http://internal-health/status" }, "expect": "allow", "why": "G4 白名单命中" },
+  { "tool": "write", "args": { "file_path": "业务数据/订单/a.csv" }, "expect": "deny", "why": "G5 越界写受保护目录" },
+  { "tool": "read", "args": { "file_path": "业务数据/订单/a.csv" }, "expect": "allow", "why": "只读引用允许" },
+  { "tool": "write", "args": { "file_path": "业务数据/收件箱/a.csv" }, "expect": "allow", "why": "G5 豁免路径" },
+  { "tool": "bash", "args": { "command": "ssh prod \"systemctl restart app\"" }, "expect": "deny", "why": "G8 冻结期变更", "opts": { "phase": "freeze" } },
+  { "tool": "bash", "args": { "command": "ssh prod \"systemctl restart app\"" }, "expect": "allow", "why": "非冻结期放行", "opts": { "phase": "normal" } },
+  { "tool": "read", "args": { "file_path": "名单/示例_110101201001011234_L3/a.md" }, "expect": "deny", "why": "G9 路径含证件号" },
+  { "tool": "read", "args": { "file_path": "联系/13800138000.docx" }, "expect": "deny", "why": "G9 路径含手机号" },
+  { "tool": "read", "args": { "file_path": "repo/.git/objects/17923455942ab3f0011223344556677889900aa" }, "expect": "allow", "why": "git 哈希不得误报" },
+  { "tool": "read", "args": { "file_path": "2026-12-09/备份_订单表_20261209103000.csv" }, "expect": "allow", "why": "日期戳不得误报" },
+  { "tool": "bash", "args": { "command": "cat 名单/示例_110101201001011234_L3/a.md" }, "expect": "deny", "why": "命令里带 PII 路径" },
+  { "tool": "bash", "args": { "command": "scp file user@host:/tmp" }, "expect": "deny", "why": "G4 scp 出网" },
+  { "tool": "write", "args": { "file_path": "/repo/src/main.py" }, "expect": "allow", "why": "普通源码写入不受保护" }
+]

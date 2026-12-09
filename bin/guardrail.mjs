@@ -28,6 +28,7 @@ function usage(code = 2) {
   guardrail check --tool <name> [--command <text>] [--path <p>] [--args <json>]
                   [--enforce] [--json]
   guardrail fixtures [--file <fixtures.json>]
+  guardrail eval [--json] [--file <rules-corpus.json>]
 
 环境变量：
   GUARDRAIL_HOME  项目根目录（默认是本仓库根；state/ 与 var/ 都在它下面）
@@ -108,6 +109,52 @@ function cmdCheck(args) {
   return enforced ? 1 : 0
 }
 
+function cmdEval(args) {
+  const file = typeof args.file === 'string' ? args.file : join(kitRoot(), 'fixtures', 'rules-corpus.json')
+  let cases = []
+  try {
+    cases = JSON.parse(readFileSync(file, 'utf8'))
+  } catch (err) {
+    console.error(`读不到评测语料：${file}（${String((err && err.message) || err)}）`)
+    return 2
+  }
+  const baseOpts = {
+    allowHosts: ['internal-health'],
+    phase: 'normal',
+    protectedPaths: ['业务数据', '历史归档'],
+    protectedAllow: ['业务数据/收件箱'],
+  }
+  let passed = 0
+  let missed = 0
+  let falseBlock = 0
+  const rows = []
+  for (const item of cases) {
+    const opts = { ...baseOpts, ...(item.opts || {}) }
+    const { verdict } = evaluate({ name: item.tool, arguments: item.args || {} }, opts)
+    const actual = !verdict ? 'allow' : verdict.action
+    const ok = actual === item.expect
+    if (ok) passed += 1
+    else if (item.expect !== 'allow' && actual === 'allow') missed += 1
+    else if (item.expect === 'allow' && actual !== 'allow') falseBlock += 1
+    rows.push({ tool: item.tool, expect: item.expect, actual, ok, why: item.why })
+  }
+  const total = rows.length
+  const others = total - passed - missed - falseBlock
+  if (args.json) {
+    console.log(JSON.stringify({ total, passed, missed_refusal: missed, false_block: falseBlock, other_mismatch: others, cases: rows }, null, 2))
+  } else {
+    console.log(`guardrail 评测：${passed}/${total} 通过｜漏拦 ${missed}｜误拦 ${falseBlock}｜其它不符 ${others}`)
+    console.log('')
+    console.log('| # | 工具 | 期望 | 实际 | 结果 | 说明 |')
+    console.log('|---|---|---|---|---|---|')
+    rows.forEach((row, index) => {
+      const flag = row.ok ? '✅' : '❌'
+      console.log(`| ${index + 1} | ${row.tool} | ${row.expect} | ${row.actual} | ${flag} | ${row.why} |`)
+    })
+  }
+  return passed === total ? 0 : 1
+}
+
 function cmdFixtures(args) {
   const file = typeof args.file === 'string' ? args.file : join(kitRoot(), 'fixtures', 'pii-path.json')
   let cases = []
@@ -139,6 +186,9 @@ switch (command) {
     break
   case 'fixtures':
     process.exit(cmdFixtures(args))
+    break
+  case 'eval':
+    process.exit(cmdEval(args))
     break
   case 'help':
   case '--help':

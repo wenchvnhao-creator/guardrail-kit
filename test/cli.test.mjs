@@ -34,6 +34,12 @@ test('CLI fixtures 全过', () => {
   assert.equal(r.status, 0, r.stdout)
 })
 
+test('CLI eval 全过', () => {
+  const r = run(['eval'])
+  assert.equal(r.status, 0, r.stdout)
+  assert.match(r.stdout, /21\/21/)
+})
+
 test('CLI 用法错误退出 2', () => {
   assert.equal(run(['nope']).status, 2)
 })

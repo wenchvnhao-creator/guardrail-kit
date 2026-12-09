@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["18", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: 单元测试
+        run: node --test test/*.test.mjs
+      - name: 规则评测（该拒拒了吗）
+        run: node bin/guardrail.mjs eval
+      - name: PII 路径用例
+        run: node bin/guardrail.mjs fixtures

@@ -133,6 +133,9 @@ diffable.
 
 ## Relationship to `receipt`
 
+The execution-side companion: [receipt](https://github.com/wenchvnhao-creator/receipt) — four gates for dangerous
+commands, plus receipts and a ledger.
+
 - `receipt` covers the **execution** side: precheck, backup, verify, then a receipt and a ledger.
 - `guardrail-kit` covers the **agent** side: block or ask before a tool runs.
 - They share the same vocabulary (rule ids, actionable reasons, audit/receipt), so they can be combined: agent gets

@@ -125,6 +125,8 @@ node bin/guardrail.mjs eval
 
 ## 和 receipt 的关系
 
+配套的执行侧工具：[receipt](https://github.com/wenchvnhao-creator/receipt)（危险命令的四道闸门 + 回执/台账）。
+
 - `receipt` 管**执行侧**：危险命令跑之前要预检/备份，跑完要回读，产出回执与台账；
 - `guardrail-kit` 管**agent 侧**：agent 想动工具时先过门禁，命中就拒绝或询问。
 - 两者共享同一套证据语汇（规则编号、拒绝理由、审计/回执），可以拼成"agent 被拦 → 人用 receipt 执行 → 回执入账"。

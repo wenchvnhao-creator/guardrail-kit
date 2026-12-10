@@ -2,7 +2,7 @@
 
 **English** | [中文](README.md)
 
-![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![node](https://img.shields.io/badge/node-18%2B-brightgreen) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![eval](https://img.shields.io/badge/eval-21%2F21-brightgreen)
+![ci](https://github.com/wenchvnhao-creator/guardrail-kit/actions/workflows/ci.yml/badge.svg) ![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![node](https://img.shields.io/badge/node-18%2B-brightgreen) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![eval](https://img.shields.io/badge/eval-21%2F21-brightgreen)
 
 > Guardrails for agent tool calls: declarative rules, dry-run first, actionable refusals, and fail-closed behaviour when the rules themselves break.
 

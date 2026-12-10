@@ -2,7 +2,7 @@
 
 [English](README.en.md) | **中文**
 
-![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![node](https://img.shields.io/badge/node-18%2B-brightgreen) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![eval](https://img.shields.io/badge/eval-21%2F21-brightgreen)
+![ci](https://github.com/wenchvnhao-creator/guardrail-kit/actions/workflows/ci.yml/badge.svg) ![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![node](https://img.shields.io/badge/node-18%2B-brightgreen) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![eval](https://img.shields.io/badge/eval-21%2F21-brightgreen)
 
 > 给 agent 的工具调用装一道**可审计的门禁**：声明式规则、dry-run 先行、拒绝理由可行动、规则自己出错也按拒绝处理。
 

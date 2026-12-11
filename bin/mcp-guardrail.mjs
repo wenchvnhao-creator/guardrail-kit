@@ -92,6 +92,9 @@ function check(tool, args) {
       evidence: match.evidence,
     })),
     rulesVersion: RULES_VERSION,
+    nextStep: verdict
+      ? 'Agent prepares, human executes: 先用 receipt plan / receipt_dry_run 备齐预检与备份，再由人工执行 receipt run --execute'
+      : '',
     note: enforced
       ? verdict
         ? 'enforce：这条调用应被拦截/询问'

@@ -133,6 +133,7 @@ node bin/guardrail.mjs eval
 
 ## 变更记录
 
+- **v0.1.7**：新增 `setAuditSink()` 可插拔审计回调（网关接管落库，默认仍写本地 JSONL）；版本 0.1.7。
 - **v0.1.6**：新增可选 MCP stdio 适配器（`guardrail_check`），6 条协议/判定测试；版本 0.1.6。
 - **v0.1.5**：首屏写明适用范围（DSH 插件形态）；版本 0.1.5。
 - **v0.1.2**：`--version`；README 英文摘要；包版本与 `KIT_VERSION` 同步。

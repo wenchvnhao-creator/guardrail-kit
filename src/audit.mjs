@@ -15,17 +15,37 @@ function pad(n) {
   return String(n).padStart(2, '0')
 }
 
+let auditSink = null
+
+/**
+ * 注入审计回调：网关/平台接管落库时使用；传 null 恢复默认「写本地 JSONL」。
+ * 回调抛异常时 audit() 返回 false，但绝不向上抛（与文件审计同一纪律）。
+ */
+export function setAuditSink(fn) {
+  auditSink = typeof fn === 'function' ? fn : null
+  return auditSink
+}
+
 export function auditFile(now = new Date()) {
   const day = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`
   return join(auditDir(), `guard-${day}.jsonl`)
 }
 
-/** @returns {boolean} 是否落盘成功。 */
+/** @returns {boolean} 是否落盘（或交给外部 sink）成功。 */
 export function audit(rec) {
+  const record = { ts: new Date().toISOString(), ...rec }
+  if (auditSink) {
+    try {
+      auditSink(record)
+      return true
+    } catch {
+      return false
+    }
+  }
   try {
     const dir = auditDir()
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
-    appendFileSync(auditFile(), `${JSON.stringify({ ts: new Date().toISOString(), ...rec })}\n`, 'utf8')
+    appendFileSync(auditFile(), `${JSON.stringify(record)}\n`, 'utf8')
     return true
   } catch {
     return false

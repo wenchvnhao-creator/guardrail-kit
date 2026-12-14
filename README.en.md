@@ -144,13 +144,14 @@ commands, plus receipts and a ledger.
 ## Tests
 
 ```bash
-node --test test/*.test.mjs     # 36 tests: rules, path PII, CLI, fail-closed
+node --test test/*.test.mjs     # 39 tests: rules, path PII, CLI, fail-closed
 node bin/guardrail.mjs eval     # 21 labelled verdict cases
 node bin/guardrail.mjs fixtures # 7 path-PII cases
 ```
 
 ## Changelog
 
+- **v0.1.7**: pluggable `setAuditSink()` audit callback (a gateway can take over persistence; default local JSONL unchanged); version 0.1.7.
 - **v0.1.6**: optional MCP stdio adapter (`guardrail_check`) with 6 protocol/verdict tests; version 0.1.6.
 - **v0.1.5**: scope stated up front (DSH plugin form); version 0.1.5.
 - **v0.1.2**: `--version`; English summary; version sync.
